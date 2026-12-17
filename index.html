@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>SkillBridge</title>
+<meta name="claude:search" content="SkillBridge is a community skill workshop registration tracker. Admins, trainers and participants log in on separate pages, book limited seats, watch workshop videos with attendance tracking, take timed quizzes and earn certificates. Colorful purple-pink gradient glass-card design with light and dark themes, similar to a small course platform.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"><style>:root{--bg:#fff6fb;--c:rgba(255,255,255,.82);--t:#2a1b3d;--m:#7a6a8f;--p:#7c3aed;--b:#eadcf7;--ok:#059669;--no:#e11d48;--g:linear-gradient(135deg,#7c3aed,#ec4899 60%,#f59e0b);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#140c24;--c:rgba(38,26,62,.82);--t:#f3eafc;--m:#b3a3cc;--b:#3b2a5c;--p:#a78bfa}}
+:root[data-theme=dark]{--bg:#140c24;--c:rgba(38,26,62,.82);--t:#f3eafc;--m:#b3a3cc;--b:#3b2a5c;--p:#a78bfa}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;color:var(--t);font:15px/1.55 'Poppins',system-ui,sans-serif;background:radial-gradient(circle at 8% 0,#ec489940,transparent 40%),radial-gradient(circle at 92% 8%,#7c3aed40,transparent 42%),radial-gradient(circle at 50% 100%,#f59e0b30,transparent 45%),var(--bg);background-attachment:fixed;min-height:100vh}
+main{max-width:1000px;margin:auto;padding:14px}
+header b{font-size:24px;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+.card{background:var(--c);backdrop-filter:blur(10px);border:1px solid var(--b);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 8px 28px rgba(124,58,237,.12);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(236,72,153,.2)}
+.card h2{margin:.2em 0}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+input,select,textarea{width:100%;padding:10px 12px;margin:4px 0 8px;border:1.5px solid var(--b);border-radius:12px;background:var(--c);color:var(--t);font:inherit}
+input:focus,select:focus,textarea:focus{border-color:var(--p);outline:0;box-shadow:0 0 0 3px #7c3aed33}
+input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--p)}
+button{background:var(--g);color:#fff;border:0;border-radius:99px;padding:9px 18px;margin:3px;cursor:pointer;font:inherit;font-weight:600;box-shadow:0 4px 14px rgba(236,72,153,.35);transition:transform .15s,filter .15s}
+button:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.08)}
+button.s{background:transparent;color:var(--p);border:1.5px solid var(--p);box-shadow:none}
+button.d{background:linear-gradient(135deg,#e11d48,#f97316)}
+button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+:focus-visible{outline:3px solid #ec4899;outline-offset:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;padding:6px;background:var(--c);border:1px solid var(--b);border-radius:99px}
+.tag{font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--g);color:#fff}
+.ok{color:var(--ok)}.no{color:var(--no)}.m{color:var(--m)}.sc{overflow-x:auto}
+table{border-collapse:collapse;width:100%}th{background:#7c3aed1a;color:var(--p)}td,th{padding:8px;border-bottom:1px solid var(--b);text-align:left;font-size:14px}
+.hero{text-align:center;padding:28px 10px}.hero h1{font-size:clamp(30px,6vw,52px);line-height:1.1;margin:0 0 10px;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:560px;margin:0 auto 20px;color:var(--m)}
+.rc{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--c);color:var(--t);border:1.5px solid var(--b);border-radius:20px;padding:20px;box-shadow:0 8px 24px rgba(124,58,237,.15)}
+.rc small{color:var(--m);font-weight:400}.rc:hover:not(:disabled){border-color:#ec4899}
+#mb,#chat{position:fixed;right:10px;background:var(--c);backdrop-filter:blur(12px);border:1.5px solid var(--p);border-radius:18px;padding:12px;display:none;z-index:9;max-width:330px;width:calc(100% - 20px);box-shadow:0 12px 36px rgba(0,0,0,.25)}
+#mb{top:calc(10px + env(safe-area-inset-top,0px))}#chat{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+#cb{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:9;padding:12px 20px}
+.cert{border:8px double #ec4899;text-align:center;padding:34px;background:var(--c)}.cert h1{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media print{header,#cb,#chat,#mb,.tabs,.np{display:none!important}body{background:#fff}}
+</style></head><body>
+<main><header style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap"><b style="font-size:20px;cursor:pointer" onclick="go('home')">🎓 SkillBridge</b><span id="hd"></span></header><div id="app"></div>
+<p class="m">Need help? <a href="mailto:support@skillbridge.app">support@skillbridge.app</a></p></main>
+<div id="mb" role="alert"></div><div id="chat"></div><button id="cb" onclick="chat()">Help</button>
+<script>
+const $=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,9),
+esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
+H=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join(''),
+PW=/^(?=.*[a-z])(?=.*[A-Z])(?=.*[^A-Za-z0-9]).{6,}$/,
+save=()=>{try{localStorage.setItem('sb',JSON.stringify(D))}catch(e){}},
+val=id=>($('#'+id)||{}).value?.trim()??'',fmt=t=>new Date(t).toLocaleString(),
+app=h=>$('#app').innerHTML=h,body=h=>$('#tb').innerHTML=h,
+wk=i=>D.w.find(x=>x.id==i),usr=i=>D.u.find(x=>x.id==i)||{name:'?'},taken=w=>D.r.filter(r=>r.w==w.id).length,
+att=(r,w)=>w.ext?0:Math.min(100,Math.round((r.sec||0)/(w.dur*60)*100)),
+note=(u,m)=>{D.n.push({u,m,ts:Date.now()});save()},
+Q=n=>[0,1,2].map(i=>({t:'mcq',q:n+' — sample question '+(i+1)+': pick the right option.',o:['Option A','Option B','Option C','Option D'],a:i})).concat([{t:'short',q:'In two lines, what will you learn from '+n+'?',k:['learn','skill']},{t:'para',q:'Describe how you will apply '+n+' in a project.',k:['project','practice','apply']}]);
+let D,U,S={},O,T,W;let last=Date.now();
+async function init(){
+ try{D=JSON.parse(localStorage.getItem('sb'))}catch(e){}
+ if(!D){D={u:[],w:[],r:[],t:[],f:[],n:[],c:[]};
+  const mk=async(role,name,ph,em,pw)=>{const u={id:uid(),role,name,ph,em,pw:await H(pw),st:'approved',ver:1};D.u.push(u);return u};
+  await mk('admin','Admin User','9000000001','admin@skillbridge.app','Admin@123');
+  const tr=await mk('trainer','Tara Trainer','9000000002','trainer@skillbridge.app','Trainer@123');
+  await mk('participant','Pavan Learner','9000000003','learner@skillbridge.app','Learner@123');
+  save()}
+ if(!D.v2){const tr=D.u.find(u=>u.role=='trainer');
+  [['Web Development Basics','Technical','Build your first web page with HTML and CSS.'],['Intro to Python','Technical','Learn programming basics with simple Python programs.'],['Digital Literacy & Online Safety','Technical','Use the internet, email and UPI safely and spot scams.'],['Public Speaking','Non-Technical','Speak with confidence in meetings and interviews.'],['Time Management & Study Skills','Non-Technical','Plan your day, set goals and stay productive.'],['Home Cooking Basics','Daily Life','Cook simple, healthy everyday meals from scratch.'],['Music Fundamentals (Guitar & Keyboard)','Daily Life','Learn notes, rhythm and your first songs.'],['Personal Finance & Budgeting','Daily Life','Manage money, save monthly and avoid debt.'],['Basic First Aid','Daily Life','Handle common injuries and emergencies until help arrives.'],['Basic Home Repairs','Daily Life','Fix leaks, switches and everyday household problems safely.']].forEach((x,i)=>{let w=D.w.find(y=>y.title==x[0]);if(!w)D.w.push(w={id:uid(),tid:tr.id,title:x[0],cat:x[1],desc:x[2],vid:'https://www.youtube.com/embed/ysz5S6PUM-U',dur:1,minAtt:75,pass:60,tl:5,tries:2,q:Q(x[0])});w.ver=1;w.seats=30;w.date=i<5?'2026-12-'+(16+i*2):'2027-01-'+(5+i)});
+  D.v2=1;save()}
+ go('home')}
+function go(v,x){stopW();Object.assign(S,{v},x);R()}
+function R(){
+ $('#hd').innerHTML='<button class="s" onclick="tg()">Theme</button>'+(U?` <span class="m">${esc(U.name)} (${U.role})</span> <button class="s" onclick="out()">Logout</button>`:'');
+ if(U)return dash();({home,login,reg,otp,forgot,newpw}[S.v]||home)()}
+const tg=()=>{const r=document.documentElement;r.dataset.theme=(r.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))=='dark'?'light':'dark'};
+const out=()=>{stopW();T=null;U=null;S={v:'home'};R()};
+function mail(to,sub,b){/* plug a real email API (EmailJS, SES, etc.) in here */const m=$('#mb');m.innerHTML=`<b>Notice</b> <button class="s" onclick="this.parentNode.style.display='none'">Close</button><p class="m">To: ${esc(to)}</p><b>${esc(sub)}</b><p>${esc(b)}</p>`;m.style.display='block'}
+function home(){app(`<div class="hero"><h1>Learn a skill.<br>Earn your certificate.</h1><p>Cooking, music, coding, money and more: community workshops you can book, attend and get certified in.</p><div class="g">${[['participant','🎒','Learn & get certified'],['trainer','🎤','Teach a workshop'],['admin','🛡️','Manage the platform']].map(r=>`<button class="rc" onclick="go('login',{role:'${r[0]}'})"><span style="font-size:34px">${r[1]}</span><b>${r[0][0].toUpperCase()+r[0].slice(1)} login</b><small>${r[2]}</small></button>`).join('')}</div></div><div class="card"><b>Verify a certificate</b><input id="cv" placeholder="Certificate ID" aria-label="Certificate ID"><button onclick="vc()">Verify</button> <span id="cr"></span></div>`)}
+const vc=()=>{const c=D.c.find(x=>x.id==val('cv').toUpperCase());$('#cr').innerHTML=c?`<span class="ok">Valid: ${esc(c.name)}, ${esc(c.title)} (${c.pct}%)</span>`:'<span class="no">Not found</span>'};
+function login(){const r=S.role;app(`<div class="card"><h2>${r[0].toUpperCase()+r.slice(1)} login</h2><label>Email<input id="e" type="email"></label><label>Password<input id="p" type="password"></label><button onclick="dl()">Login</button> <button class="s" onclick="go('forgot')">Forgot password?</button>${r=='admin'?'':' <button class="s" onclick="go(\'reg\')">Create account</button>'}<p id="er" class="no" role="alert"></p><button class="s" onclick="go('home')">Back</button></div>`)}
+async function dl(){const em=val('e').toLowerCase(),u=D.u.find(x=>x.em==em&&x.role==S.role),er=m=>$('#er').textContent=m;
+ if(!u||u.pw!=await H($('#p').value))return er('Invalid email or password for this portal.');
+ if(!u.ver)return sendOtp(em,'reg');
+ if(u.blk)return er('Account blocked. Please contact support.');
+ if(u.st=='pending')return er('Your account is awaiting admin approval.');
+ if(u.st=='rejected')return er('Your registration was rejected by the admin.');
+ U=u;last=Date.now();S={v:'t',tab:0};R()}
+function reg(){app(`<div class="card"><h2>${S.role} sign-up</h2><label>Full name (letters only, min 4)<input id="n"></label><label>Phone (10 digits)<input id="ph" inputmode="numeric" maxlength="10"></label><label>Email<input id="e" type="email"></label><label>Password<input id="p" type="password" oninput="pc()"></label><div id="pcl" class="m"></div><label><input id="tc" type="checkbox"> I agree to the <a href="#" onclick="$('#tt').hidden=!$('#tt').hidden;return false">Terms &amp; Privacy Policy</a></label><p id="tt" hidden class="m">We use your details only to run workshops, never sell them, store your password hashed, and delete your data on request. You agree to follow workshop rules and take tests honestly.</p><button onclick="dr()">Register &amp; send OTP</button><p id="er" class="no" role="alert"></p><button class="s" onclick="go('login')">Back</button></div>`);pc()}
+function pc(){const p=($('#p')||{}).value||'';$('#pcl').innerHTML=[[p.length>=6,'6+ characters'],[/[A-Z]/.test(p),'uppercase'],[/[a-z]/.test(p),'lowercase'],[/[^A-Za-z0-9]/.test(p),'special character']].map(x=>`<span class="${x[0]?'ok':'no'}">${x[0]?'✓':'✗'} ${x[1]}</span>`).join(' · ')}
+async function dr(){const n=val('n'),ph=val('ph'),em=val('e').toLowerCase(),p=$('#p').value,er=m=>$('#er').textContent=m;
+ if(!/^[A-Za-z ]+$/.test(n)||n.replace(/ /g,'').length<4)return er('Name: letters only, minimum 4.');
+ if(!/^\d{10}$/.test(ph))return er('Phone must be exactly 10 digits.');
+ if(!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(em))return er('Enter a valid email address.');
+ if(!PW.test(p))return er('Password needs 6+ characters with uppercase, lowercase and a special character.');
+ if(!$('#tc').checked)return er('Please accept the Terms & Privacy Policy.');
+ if(D.u.some(x=>x.em==em))return er('This email is already registered.');
+ D.u.push({id:uid(),role:S.role,name:n,ph,em,pw:await H(p),st:'pending',ver:0});save();sendOtp(em,'reg')}
+async function sendOtp(em,why){O={em,why};try{const r=await fetch('/api/otp/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em})}),j=await r.json();if(!r.ok)throw new Error(j.error||'Could not send OTP.');mail(em,'OTP sent','We emailed a 6-digit OTP to '+em+'. Check your inbox and spam folder. It is valid for 5 minutes.')}catch(e){mail(em,'OTP not sent',e.message)}go('otp')}
+function otp(){app(`<div class="card"><h2>Verify email</h2><p>Enter the 6-digit OTP sent to ${esc(O.em)}.</p><input id="o" inputmode="numeric" maxlength="6" aria-label="OTP"><button onclick="vo()">Verify</button><button class="s" onclick="sendOtp(O.em,O.why)">Resend OTP</button><p id="er" class="no" role="alert"></p></div>`)}
+async function vo(){try{const r=await fetch('/api/otp/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:O.em,code:val('o')})}),j=await r.json();if(!r.ok)return $('#er').textContent=j.error||'Wrong or expired OTP.'}catch(e){return $('#er').textContent='Server unreachable. Try again.'}
+ if(O.why=='fp')return go('newpw');
+ const u=D.u.find(x=>x.em==O.em);u.ver=1;D.u.filter(a=>a.role=='admin').forEach(a=>note(a.id,'New '+u.role+' to approve: '+u.name));save();
+ app(`<div class="card"><p class="ok">Email verified. Your account is now awaiting admin approval.</p><button onclick="go('login')">Go to login</button></div>`)}
+function forgot(){app(`<div class="card"><h2>Reset password</h2><label>Registered email<input id="e" type="email"></label><button onclick="fg()">Send OTP</button><p id="er" class="no" role="alert"></p><button class="s" onclick="go('login')">Back</button></div>`)}
+function fg(){const em=val('e').toLowerCase();D.u.some(x=>x.em==em&&x.role==S.role)?sendOtp(em,'fp'):$('#er').textContent='No such account in this portal.'}
+function newpw(){app(`<div class="card"><h2>New password</h2><input id="p" type="password" oninput="pc()" aria-label="New password"><div id="pcl"></div><button onclick="sp()">Save</button><p id="er" class="no" role="alert"></p></div>`);pc()}
+async function sp(){const p=$('#p').value;if(!PW.test(p))return $('#er').textContent='Password rules not met.';D.u.find(x=>x.em==O.em).pw=await H(p);save();O=null;app(`<div class="card"><p class="ok">Password updated.</p><button onclick="go('login')">Login</button></div>`)}
+const TABS={admin:['Overview','Users','Workshops','Reports','Support','Feedback','Alerts'],trainer:['My workshops','Add workshop','Feedback','Alerts'],participant:['Browse','My courses','Progress','Feedback','Alerts']};
+function dash(){const ts=TABS[U.role];S.tab=S.tab||0;
+ if(S.v=='watch')return watch();if(S.v=='test')return test();if(S.v=='cert')return cert();
+ app(`<div class="tabs">${ts.map((t,i)=>`<button class="${i==S.tab?'':'s'}" onclick="S.tab=${i};go('t')">${t}</button>`).join('')}</div><div id="tb"></div>`);
+ ({Overview:ov,Users:us,Workshops:ws,Reports:rp,Support:sup,Feedback:fb,Alerts:al,'My workshops':mw,'Add workshop':aw,Browse:br,'My courses':mc,Progress:pg})[ts[S.tab]]()}
+function ov(){body(`<div class="g">${[['Users',D.u.filter(u=>u.role!='admin').length],['Workshops',D.w.length],['Pending approvals',D.u.filter(u=>u.st=='pending'&&u.ver).length],['Certificates',D.c.length]].map(x=>`<div class="card"><h2>${x[1]}</h2>${x[0]}</div>`).join('')}</div>`)}
+function us(){body(`<div class="card sc"><table><tr><th>Name</th><th>Role</th><th>Email / phone</th><th>Status</th><th></th></tr>${D.u.filter(u=>u.role!='admin').map(u=>`<tr><td>${esc(u.name)}</td><td>${u.role}</td><td>${esc(u.em)}<br>${esc(u.ph)} ${u.ver?'':'<span class="no">(email unverified)</span>'}</td><td>${u.st}${u.blk?' · blocked':''}</td><td><button onclick="ua('${u.id}','approved')">Approve</button><button class="d" onclick="ua('${u.id}','rejected')">Reject</button><button class="s" onclick="ub('${u.id}')">${u.blk?'Unblock':'Block'}</button></td></tr>`).join('')}</table></div>`)}
+const ua=(i,s)=>{const u=usr(i);if(s=='approved'&&!u.ver)return;u.st=s;note(i,'Your account was '+s);us()},ub=i=>{const u=usr(i);u.blk=!u.blk;save();us()};
+function ws(){body(`<div class="card"><b>Add external workshop (found on another site)</b><div class="g"><input id="xt" placeholder="Title" aria-label="Title"><input id="xs" placeholder="Source site" aria-label="Source site"><input id="xl" placeholder="Link https://…" aria-label="Link"><input id="xd" type="date" aria-label="Date"><input id="xn" type="number" placeholder="Seats" aria-label="Seats"><select id="xc" aria-label="Category"><option>Technical</option><option>Non-Technical</option><option>Daily Life</option></select></div><button onclick="xa()">Add (verify after checking)</button> <span id="er" class="no"></span></div><div class="card sc"><table><tr><th>Title</th><th>Type</th><th>Trainer / source</th><th>Seats</th><th>Status</th><th></th></tr>${D.w.map(w=>`<tr><td>${esc(w.title)}</td><td>${w.cat}${w.ext?' · external':''}</td><td>${w.ext?esc(w.src):esc(usr(w.tid).name)}${w.link?`<br><a href="${esc(w.link)}" target="_blank" rel="noopener">link</a>`:''}</td><td>${w.seats}</td><td>${w.ver?'Verified':'Pending'}</td><td><button onclick="wvr('${w.id}')">${w.ver?'Unverify':'Verify'}</button></td></tr>`).join('')}</table></div>`)}
+function xa(){const n=+val('xn');if(!val('xt')||!/^https?:\/\//.test(val('xl'))||!val('xd')||n<1)return $('#er').textContent='Title, an http(s) link, date and seats are required.';D.w.push({id:uid(),ext:1,title:val('xt'),src:val('xs'),link:val('xl'),date:val('xd'),seats:n,cat:val('xc'),ver:0,desc:'Listed from '+val('xs')});save();ws()}
+const wvr=i=>{const w=wk(i);w.ver=!w.ver;if(w.tid)note(w.tid,`Workshop “${w.title}” is now ${w.ver?'verified':'unverified'}`);save();ws()};
+const rows=f=>D.r.filter(f).map(r=>{const w=wk(r.w);return `<tr><td>${esc(usr(r.u).name)}</td><td>${esc(w.title)}</td><td>${att(r,w)}%</td><td>${r.res.length?Math.max(...r.res.map(x=>x.pct))+'%':'-'}</td><td>${D.c.some(c=>c.r==r.id)?'Yes':'No'}</td></tr>`}).join(''),
+tbl=h=>`<div class="card sc"><table><tr><th>Participant</th><th>Workshop</th><th>Attendance</th><th>Best score</th><th>Certificate</th></tr>${h||'<tr><td>No registrations yet.</td></tr>'}</table></div>`,
+rp=()=>body(tbl(rows(()=>1)));
+function sup(){body(D.t.map(t=>`<div class="card"><b>${esc(t.name)}</b> <span class="m">${fmt(t.ts)}</span><p>${esc(t.q)}</p>${t.a?`<p class="ok">Reply: ${esc(t.a)}</p>`:`<input id="r${t.id}" placeholder="Reply" aria-label="Reply"><button onclick="rt('${t.id}')">Send</button>`}</div>`).join('')||'<p class="m">No tickets.</p>')}
+const rt=i=>{const t=D.t.find(x=>x.id==i),a=val('r'+i);if(!a)return;t.a=a;if(t.u)note(t.u,'Support replied: '+a);save();sup()};
+function fb(){const o=U.role=='participant'?D.r.filter(r=>r.u==U.id).map(r=>`<option value="${r.w}">${esc(wk(r.w).title)}</option>`).join(''):'',
+ l=D.f.filter(f=>U.role=='admin'||f.u==U.id||(U.role=='trainer'&&f.w&&wk(f.w).tid==U.id));
+ body((U.role=='admin'?'':`<div class="card"><label>About<select id="fw"><option value="">The app</option>${o}</select></label><label>Rating<select id="fr">${[5,4,3,2,1].map(n=>`<option>${n}</option>`).join('')}</select></label><textarea id="fc" placeholder="Comments" aria-label="Comments"></textarea><button onclick="fs()">Submit feedback</button></div>`)+`<div class="card sc"><table>${l.map(f=>`<tr><td>${'★'.repeat(f.s)}</td><td>${f.w?esc(wk(f.w).title):'App'}</td><td>${esc(f.c)}</td><td class="m">${esc(usr(f.u).name)}</td></tr>`).join('')||'<tr><td>No feedback yet.</td></tr>'}</table></div>`)}
+const fs=()=>{D.f.push({u:U.id,w:val('fw'),s:+val('fr'),c:val('fc')});save();fb()};
+function al(){body(`<div class="card"><b>Notifications</b>${D.n.filter(n=>n.u==U.id).reverse().map(n=>`<p>${esc(n.m)} <span class="m">${fmt(n.ts)}</span></p>`).join('')||'<p class="m">None.</p>'}</div><div class="card"><b>My support tickets</b>${D.t.filter(t=>t.u==U.id).map(t=>{const l=Math.ceil((t.ts+6e5-Date.now())/6e4);return `<p>${esc(t.q)}: ${t.a?'<span class="ok">Replied: '+esc(t.a)+'</span>':(l>0?'open, reply due within '+l+' min':'open, reply overdue')}</p>`}).join('')||'<p class="m">None.</p>'}</div>`)}
+function mw(){body(D.w.filter(w=>w.tid==U.id).map(w=>`<div class="card"><b>${esc(w.title)}</b> <span class="tag">${w.ver?'Verified':'Pending verification'}</span><p class="m">${w.cat} · ${w.date} · seats ${taken(w)}/${w.seats}</p>${tbl(rows(r=>r.w==w.id))}</div>`).join('')||'<p class="m">No workshops yet.</p>')}
+function aw(){body(`<div class="card"><div class="g"><label>Title<input id="wt"></label><label>Category<select id="wc"><option>Technical</option><option>Non-Technical</option><option>Daily Life</option></select></label><label>Date<input id="wd" type="date"></label><label>Seat limit<input id="wn" type="number" value="20"></label><label>Video URL (https)<input id="wv"></label><label>Video length (min)<input id="wl" type="number" value="1"></label><label>Min attendance %<input id="wa" type="number" value="75"></label><label>Pass %<input id="wp" type="number" value="60"></label><label>Test time (min)<input id="wm" type="number" value="5"></label><label>Max attempts<input id="wr" type="number" value="2"></label></div><label>Description<textarea id="wx"></textarea></label><b>Quiz questions</b> <span class="m">MCQ: options split by | plus the correct option number. Written: keywords split by commas. Leave empty for a 5-question sample.</span><div id="qs"></div><button class="s" onclick="aq()">+ Question</button><button onclick="sw()">Submit for verification</button><p id="er" class="no"></p></div>`)}
+const aq=()=>$('#qs').insertAdjacentHTML('beforeend','<div class="g qx"><select aria-label="Type"><option value="mcq">MCQ</option><option value="short">Two-line</option><option value="para">Paragraph</option></select><input placeholder="Question" aria-label="Question"><input placeholder="A|B|C|D or keywords" aria-label="Options or keywords"><input type="number" placeholder="Correct #" aria-label="Correct option number"></div>');
+function sw(){const t=val('wt'),n=+val('wn');if(!t||!val('wd')||n<1)return $('#er').textContent='Title, date and seats (1+) are required.';
+ const q=[...document.querySelectorAll('.qx')].map(r=>{const i=r.querySelectorAll('select,input'),ty=i[0].value,x=i[2].value;return ty=='mcq'?{t:ty,q:i[1].value,o:x.split('|').map(s=>s.trim()),a:(+i[3].value||1)-1}:{t:ty,q:i[1].value,k:x.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean)}}).filter(x=>x.q);
+ D.w.push({id:uid(),tid:U.id,title:t,cat:val('wc'),ver:0,desc:val('wx'),date:val('wd'),seats:n,vid:val('wv'),dur:+val('wl')||1,minAtt:+val('wa'),pass:+val('wp'),tl:+val('wm')||5,tries:+val('wr')||1,q:q.length?q:Q(t)});
+ D.u.filter(u=>u.role=='admin').forEach(a=>note(a.id,'New workshop to verify: '+t));save();S.tab=0;go('t')}
+function br(){const c=S.fc||'',q=(S.fq||'').toLowerCase(),pop=S.pop,l=D.w.filter(w=>w.ver&&(!c||w.cat==c)&&w.title.toLowerCase().includes(q));if(pop)l.sort((a,b)=>taken(b)-taken(a));
+ body(`<div class="card g"><select onchange="S.fc=this.value;br()" aria-label="Category"><option value="">All categories</option><option ${c=='Technical'?'selected':''}>Technical</option><option ${c=='Non-Technical'?'selected':''}>Non-Technical</option><option ${c=='Daily Life'?'selected':''}>Daily Life</option></select><input value="${esc(S.fq||'')}" placeholder="Search, then press Enter" aria-label="Search" oninput="S.fq=this.value" onchange="br()"><label><input type="checkbox" ${pop?'checked':''} onchange="S.pop=this.checked;br()"> Most demanded first</label></div>`+l.map(w=>{const left=w.seats-taken(w),mine=D.r.some(r=>r.w==w.id&&r.u==U.id);return `<div class="card"><b>${esc(w.title)}</b> <span class="tag">${w.cat}</span>${w.ext?' <span class="tag">external</span>':''}<p>${esc(w.desc||'')}</p><p class="m">${w.date} · ${left>0?left+' seats left':'Full'} · ${taken(w)} registered</p>${w.link?`<a href="${esc(w.link)}" target="_blank" rel="noopener">${esc(w.src)}</a> `:''}${mine?`<button class="d" onclick="cn('${w.id}')">Cancel booking</button>`:`<button ${left>0?'':'disabled'} onclick="bk('${w.id}')">${left>0?'Book seat':'Full'}</button>`}</div>`}).join('')||'<p class="m">No workshops match.</p>')}
+const bk=i=>{const w=wk(i);if(taken(w)>=w.seats||D.r.some(r=>r.w==i&&r.u==U.id))return;D.r.push({id:uid(),w:i,u:U.id,sec:0,log:[],res:[]});note(U.id,'Booking confirmed: '+w.title);br()},
+cn=i=>{D.r=D.r.filter(r=>!(r.w==i&&r.u==U.id));save();br()};
+function mc(){body(D.r.filter(r=>r.u==U.id).map(r=>{const w=wk(r.w),a=att(r,w),n=r.res.length;return `<div class="card"><b>${esc(w.title)}</b> <span class="tag">${w.cat}</span><p class="m">${w.date}${w.ext?'':` · Attendance ${a}% (need ${w.minAtt}%) · Attempts ${n}/${w.tries}`}</p>${w.ext?`<a href="${esc(w.link)}" target="_blank" rel="noopener">Join via ${esc(w.src)}</a>`:`<button onclick="go('watch',{r:'${r.id}'})">Watch &amp; attend</button><button class="s" ${a>=w.minAtt&&n<w.tries?'':'disabled'} onclick="go('test',{r:'${r.id}'})">Take test</button>${a<w.minAtt?' <span class="no">Test locked: attendance too low.</span>':''}`}</div>`}).join('')||'<p class="m">Book a workshop first.</p>')}
+function watch(){const r=D.r.find(x=>x.id==S.r),w=wk(r.w),v=(w.vid||'').replace('watch?v=','embed/');W={r:r.id,s:Date.now()};
+ app(`<div class="card"><button class="s" onclick="go('t')">← Back (saves attendance)</button><h2>${esc(w.title)}</h2>${/^https:\/\//.test(v)?`<iframe src="${esc(v)}" style="width:100%;aspect-ratio:16/9;border:0" allowfullscreen title="Workshop video"></iframe><p><a href="${esc(v)}" target="_blank" rel="noopener">Open video in a new tab</a></p>`:'<p class="m">No video link.</p>'}<p>This visit: <b id="wt2">0</b>s · Attendance: <span id="wa2">${att(r,w)}</span>%</p></div>`);
+ W.i=setInterval(()=>{if(!$('#wt2'))return;const s=Math.round((Date.now()-W.s)/1000);$('#wt2').textContent=s;$('#wa2').textContent=Math.min(100,Math.round(((r.sec||0)+s)/(w.dur*60)*100))},1000)}
+function stopW(){if(!W)return;clearInterval(W.i);const r=D.r.find(x=>x.id==W.r);if(r){const e=Date.now();r.sec+=Math.round((e-W.s)/1000);r.log.push([W.s,e]);save()}W=null}
+addEventListener('pagehide',stopW);
+function test(){const r=D.r.find(x=>x.id==S.r),w=wk(r.w);
+ if(!T||T.r!=r.id){if(att(r,w)<w.minAtt||r.res.length>=w.tries){S.v='t';return dash()}T={r:r.id,end:Date.now()+w.tl*6e4,warn:0,t0:0};document.documentElement.requestFullscreen?.().catch(()=>{})}
+ app(`<div class="card"><h2>${esc(w.title)}: test</h2><p class="no" id="tw">Time left: <b id="tm"></b>. Do not switch tabs: the first switch warns you and the second auto-submits. Copy and paste are disabled.</p>${w.q.map((q,i)=>`<div class="card"><p><b>${i+1}. ${esc(q.q)}</b> <span class="tag">${{mcq:'MCQ',short:'2 lines',para:'Paragraph'}[q.t]}</span></p>${q.t=='mcq'?q.o.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${esc(o)}</label><br>`).join(''):`<textarea id="q${i}" rows="${q.t=='short'?2:5}" aria-label="Answer ${i+1}"></textarea>`}</div>`).join('')}<button onclick="sub()">Submit test</button></div>`);
+ T.i=setInterval(()=>{const l=Math.round((T.end-Date.now())/1000);if(l<=0)return sub();$('#tm').textContent=Math.floor(l/60)+':'+String(l%60).padStart(2,'0')},1000)}
+const sw2=()=>{if(!T||Date.now()-T.t0<800)return;T.t0=Date.now();T.warn++;if(T.warn>1)sub();else T.w1=1};
+document.addEventListener('visibilitychange',()=>document.hidden&&sw2());addEventListener('blur',sw2);
+addEventListener('focus',()=>{if(T&&T.w1&&$('#tw')){$('#tw').textContent='⚠ Warning: tab switch detected. One more and the test is auto-submitted.';T.w1=0}});
+['contextmenu','copy','paste','cut'].forEach(e=>document.addEventListener(e,x=>T&&x.preventDefault()));
+function sub(){if(!T)return;clearInterval(T.i);const r=D.r.find(x=>x.id==T.r),w=wk(r.w);let m=0;
+ w.q.forEach((q,i)=>{if(q.t=='mcq'){const c=document.querySelector(`input[name=q${i}]:checked`);if(c&&+c.value==q.a)m++}else{const a=(($('#q'+i)||{}).value||'').toLowerCase();if(q.k.length)m+=q.k.filter(k=>a.includes(k)).length/q.k.length}});
+ const pct=Math.round(m/w.q.length*100),ok=pct>=w.pass;T=null;if(document.fullscreenElement)document.exitFullscreen();
+ r.res.push({pct,ts:Date.now()});let cid='';
+ if(ok){cid='SB-'+uid().toUpperCase();D.c.push({id:cid,r:r.id,name:usr(r.u).name,title:w.title,pct,ts:Date.now()});note(U.id,'Certificate issued: '+w.title)}
+ note(U.id,`Test result for ${w.title}: ${pct}% (${ok?'passed':'not passed'})`);
+ app(`<div class="card"><h2 class="${ok?'ok':'no'}">${pct}%: ${ok?'Passed!':'not passed (need '+w.pass+'%)'}</h2>${ok?`<button onclick="go('cert',{c:'${cid}'})">View certificate</button>`:`<p>${r.res.length<w.tries?'You can retry from My courses.':'No attempts left.'}</p>`}<button class="s" onclick="go('t')">Back to dashboard</button></div>`)}
+function cert(){const c=D.c.find(x=>x.id==S.c);app(`<div class="np"><button class="s" onclick="go('t')">← Back</button> <span class="m">To save as a PDF, use the artifact’s Export → PDF.</span></div><div class="card cert"><h1>Certificate of Completion</h1><p>This certifies that</p><h2>${esc(c.name)}</h2><p>has successfully completed</p><h2>${esc(c.title)}</h2><p>Score: ${c.pct}% · ${new Date(c.ts).toLocaleDateString()}</p><p class="m">Certificate ID: ${c.id}</p></div>`)}
+function pg(){body(tbl(rows(r=>r.u==U.id))+`<div class="card"><b>Certificates</b><br>${D.c.filter(c=>{const r=D.r.find(x=>x.id==c.r);return r&&r.u==U.id}).map(c=>`<button class="s" onclick="go('cert',{c:'${c.id}'})">${esc(c.title)} · ${c.id}</button>`).join('')||'<span class="m">None yet.</span>'}</div>`)}
+const FAQ=[[/login|password|sign/,'Use your own role’s login page. Forgot your password? Choose “Forgot password” and verify with an OTP.'],[/otp|code|email/,'OTPs have 6 digits and last 5 minutes. Use Resend if it expires. Check your email inbox and spam folder.'],[/regist|book|seat/,'Register with your name, phone and email, verify the OTP, then wait for admin approval. Book seats under Browse.'],[/test|quiz|tab/,'The test unlocks after the required attendance. It is timed, and a second tab switch auto-submits it.'],[/certif/,'Pass the test with the required score and your certificate appears under Progress.']];
+function chat(){const c=$('#chat');if(c.style.display=='block'){c.style.display='none';return}c.style.display='block';c.innerHTML='<b>Help bot</b><div id="cl" class="m" style="max-height:200px;overflow:auto"></div><input id="cq" placeholder="Ask a question" aria-label="Ask a question"><button onclick="ask()">Send</button> <a href="mailto:support@skillbridge.app">Email us</a>'}
+function ask(){const q=val('cq');if(!q)return;const f=FAQ.find(x=>x[0].test(q.toLowerCase()));let a;
+ if(f)a=f[1];else{D.t.push({id:uid(),u:U?U.id:'',name:U?U.name:'Guest',q,ts:Date.now()});save();a='I’ve created a support ticket. You’ll get a reply within 10 minutes (see Alerts).'}
+ $('#cl').innerHTML+=`<p><b>You:</b> ${esc(q)}<br><b>Bot:</b> ${esc(a)}</p>`;$('#cq').value=''}
+addEventListener('click',()=>last=Date.now());
+setInterval(()=>{if(U&&Date.now()-last>18e5){const e=U.em;out();mail(e,'Session expired','You were logged out after 30 minutes of inactivity.')}},3e4);
+init();
+</script></body></html>
